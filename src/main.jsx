@@ -1,29 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-
-import ThemeContext from './utils/context/provider.jsx'
 
 import ErrorBoundary from './components/errorBoundary.jsx'
-import CVPage from './App.jsx'
-import ProfilePage from './pages/profile/profile.page.jsx'
-
-import './index.css'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-
-const App = () => {
-  const queryClient = new QueryClient();
-
-  return <ThemeContext>
-    <QueryClientProvider client={queryClient}>
-      <Routes>
-        <Route path="/" element={<CVPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="*" Component={() => <div>404 Not Found</div>} />
-      </Routes>
-    </QueryClientProvider>
-  </ThemeContext>
-}
+import App from './App.jsx';
+import WithProviders from './utils/withProviders.jsx';
 
 /**
  * Hlavní vstupní bod aplikace, spouštíme React ekosystém a výstup vložíme do elementu s ID "root"
@@ -32,9 +12,11 @@ const root = document.getElementById('root');
 createRoot(root).render(
   <StrictMode>
     <ErrorBoundary>
-      <BrowserRouter>
+      <WithProviders>
         <App />
-      </BrowserRouter>
+      </WithProviders>
     </ErrorBoundary>
   </StrictMode>,
 );
+
+export default App;
